@@ -6,6 +6,11 @@ type Product struct {
 	ID        uint `gorm:"primaryKey"`
 	Name      string
 	Price     int
-	CreatedAt time.Time // Automatically managed by GORM for creation time
+	CreatedAt time.Time
 	UpdatedAt time.Time
+}
+
+type User struct {
+	ID   uint `gorm:"primaryKey"`
+	Name string
 }
