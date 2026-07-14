@@ -39,5 +39,5 @@ func (r *redisCache) Get(ctx context.Context, key string, dest any) error {
 }
 
 func (r *redisCache) Delete(ctx context.Context, key string) error {
-	return r.Delete(ctx, key)
+	return r.client.Del(ctx, key).Err()
 }
