@@ -70,5 +70,6 @@ func (s *productservice) Update(ctx context.Context, ID uint, req dto.CreateProd
 	}
 
 	// cache invalidation
-	return s.cache.Delete(ctx, cache.ProductKey(ID))
+	_ = s.cache.Delete(ctx, cache.ProductKey(ID))
+	return nil
 }
