@@ -12,7 +12,7 @@ import (
 type ProductServce interface {
 	Create(ctx context.Context, req dto.CreateProductRequest) error
 	FindByID(ctx context.Context, ID uint) (*dto.ProductResponse, error)
-	Update(ctx context.Context, ID uint, req dto.CreateProductRequest) error
+	Update(ctx context.Context, ID uint, req dto.UpdateProductRequest) error
 }
 
 type productservice struct {
@@ -52,7 +52,7 @@ func (s *productservice) FindByID(ctx context.Context, ID uint) (*dto.ProductRes
 	return pkg.MapperProductResponse(prodById), nil
 }
 
-func (s *productservice) Update(ctx context.Context, ID uint, req dto.CreateProductRequest) error {
+func (s *productservice) Update(ctx context.Context, ID uint, req dto.UpdateProductRequest) error {
 	// cari prod
 
 	prodById, err := s.repo.FindByID(ctx, ID)
